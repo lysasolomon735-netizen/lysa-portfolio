@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lysa Solomon — aspiring web developer creating modern, responsive and user-friendly websites.">
+  <meta name="theme-color" content="#07172f">
+  <title>Lysa Solomon | Aspiring Web Developer</title>
+  <style>
+    :root {
+      --navy: #07172f;
+      --navy-2: #0b2142;
+      --blue: #2685ed;
+      --sky: #7bc4ff;
+      --pale: #eaf5ff;
+      --white: #ffffff;
+      --ink: #14243a;
+      --muted: #64748b;
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 22px 55px rgba(3, 17, 39, .18);
+      --radius: 22px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f9ff;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 50;
+      background: rgba(7,23,47,.91); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: white; font-weight: 800; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand span { color: var(--sky); }
+    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .nav-links a { color: #d7e6f8; font-size: .92rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--sky); }
+    .nav-cta { padding: 10px 17px; border: 1px solid rgba(123,196,255,.5); border-radius: 999px; color: white !important; }
+    .menu-toggle { display: none; background: none; border: 0; color: white; font-size: 1.7rem; cursor: pointer; }
+    .hero {
+      min-height: 730px; padding: 142px 0 90px; color: white;
+      background:
+        radial-gradient(circle at 80% 28%, rgba(38,133,237,.25), transparent 28%),
+        radial-gradient(circle at 10% 90%, rgba(123,196,255,.12), transparent 30%),
+        linear-gradient(135deg, #06152c 0%, #0a2144 58%, #0b2b56 100%);
+      overflow: hidden; position: relative;
+    }
+    .hero::after { content: ""; position: absolute; width: 430px; height: 430px; border: 1px solid rgba(123,196,255,.13); border-radius: 50%; right: -180px; bottom: -210px; box-shadow: 0 0 0 45px rgba(123,196,255,.025), 0 0 0 90px rgba(123,196,255,.02); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 70px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--sky); text-transform: uppercase; letter-spacing: .19em; font-size: .76rem; font-weight: 800; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.15rem); line-height: 1.05; letter-spacing: -.065em; max-width: 700px; }
+    h1 span { color: var(--sky); }
+    .hero-copy { color: #c8d8ed; font-size: 1.13rem; max-width: 570px; margin: 25px 0 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px; font-weight: 750; border: 1px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 12px 28px rgba(38,133,237,.28); }
+    .btn-primary:hover { background: #1474df; box-shadow: 0 16px 32px rgba(38,133,237,.35); }
+    .btn-outline { border-color: rgba(255,255,255,.28); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,.08); }
+    .hero-note { margin-top: 34px; display: flex; gap: 12px; align-items: center; color: #a9bfd9; font-size: .88rem; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #54d69a; box-shadow: 0 0 0 5px rgba(84,214,154,.12); }
+    .photo-wrap { justify-self: center; position: relative; width: min(100%, 355px); }
+    .photo-frame { position: relative; z-index: 1; padding: 10px; border-radius: 30px; background: linear-gradient(145deg, rgba(123,196,255,.7), rgba(255,255,255,.08)); box-shadow: 0 30px 70px rgba(0,0,0,.3); transform: rotate(2deg); }
+    .photo-frame img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 27%; border-radius: 22px; background: #174caa; }
+    .photo-tag { position: absolute; z-index: 2; left: -35px; bottom: 28px; padding: 13px 17px; background: white; color: var(--navy); border-radius: 15px; box-shadow: var(--shadow); font-size: .85rem; font-weight: 800; }
+    .photo-tag small { display: block; color: var(--muted); font-weight: 500; }
+    section { padding: 100px 0; }
+    .section-head { max-width: 650px; margin-bottom: 42px; }
+    .section-kicker { color: var(--blue); font-weight: 800; text-transform: uppercase; letter-spacing: .16em; font-size: .74rem; margin-bottom: 10px; }
+    h2 { color: var(--navy); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.15; }
+    .section-head p { color: var(--muted); margin-top: 15px; }
+    .about { background: white; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; align-items: start; }
+    .about-card { padding: 30px; background: linear-gradient(145deg, #eaf5ff, #f7fbff); border: 1px solid #dceeff; border-radius: var(--radius); }
+    .about-mark { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; background: var(--navy); color: var(--sky); font-size: 1.4rem; margin-bottom: 20px; }
+    .about-card h3 { color: var(--navy); font-size: 1.25rem; margin-bottom: 9px; }
+    .about-card p, .about-text p { color: var(--muted); }
+    .about-text p + p { margin-top: 17px; }
+    .detail-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 22px; margin-top: 28px; }
+    .detail { border-top: 1px solid #e5edf7; padding-top: 12px; }
+    .detail strong { display: block; color: var(--navy); font-size: .88rem; }
+    .detail span { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+    .skills { background: #f2f7fd; }
+    .skills-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .skill { background: white; border: 1px solid #e2edf8; border-radius: 18px; padding: 25px 18px; min-height: 170px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .skill:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: #b6dcff; }
+    .skill-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: #e8f4ff; color: #126cc8; font-weight: 900; font-size: 1.05rem; margin-bottom: 17px; }
+    .skill h3 { font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+    .skill p { color: var(--muted); font-size: .83rem; }
+    .projects { background: white; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .project-card { border: 1px solid #e2eaf4; border-radius: 21px; overflow: hidden; background: white; transition: transform .25s, box-shadow .25s; }
+    .project-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .project-visual { min-height: 175px; padding: 25px; display: flex; align-items: flex-end; background: linear-gradient(135deg, #0b2142, #1c6fbd); color: white; position: relative; overflow: hidden; }
+    .project-card:nth-child(2) .project-visual { background: linear-gradient(135deg, #123c65, #53a8df); }
+    .project-card:nth-child(3) .project-visual { background: linear-gradient(135deg, #09243e, #427eb4); }
+    .project-visual::before, .project-visual::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.22); border-radius: 18px; transform: rotate(-13deg); }
+    .project-visual::before { width: 170px; height: 110px; top: -30px; right: -20px; }
+    .project-visual::after { width: 110px; height: 75px; top: 28px; right: 55px; }
+    .project-number { position: relative; z-index: 1; font-size: .76rem; letter-spacing: .14em; color: #c6e6ff; font-weight: 800; }
+    .project-content { padding: 24px; }
+    .project-content h3 { color: var(--navy); font-size: 1.15rem; margin-bottom: 9px; }
+    .project-content p { color: var(--muted); font-size: .91rem; min-height: 72px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .tag { background: #edf6ff; color: #2267a6; border-radius: 999px; padding: 5px 10px; font-size: .73rem; font-weight: 750; }
+    .contact { background: linear-gradient(135deg, #07172f, #0b2b56); color: white; }
+    .contact h2 { color: white; }
+    .contact .section-head p { color: #b8cbe2; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; }
+    .contact-info { display: grid; gap: 17px; align-content: start; }
+    .contact-item { display: flex; gap: 15px; align-items: center; padding: 17px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.045); }
+    .contact-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; background: rgba(123,196,255,.14); color: var(--sky); border-radius: 12px; }
+    .contact-item small { display: block; color: #9eb5d0; font-size: .78rem; }
+    .contact-item a, .contact-item span { color: white; overflow-wrap: anywhere; font-size: .94rem; }
+    .contact-form { padding: 28px; background: white; color: var(--ink); border-radius: 22px; box-shadow: 0 25px 60px rgba(0,0,0,.18); }
+    .contact-form h3 { color: var(--navy); font-size: 1.3rem; margin-bottom: 18px; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; color: #34465d; font-size: .83rem; font-weight: 750; margin-bottom: 6px; }
+    .field input, .field textarea { width: 100%; border: 1px solid #d9e4f0; background: #f8fbff; border-radius: 11px; padding: 12px 14px; color: var(--ink); outline: none; transition: border .2s, box-shadow .2s; }
+    .field input:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(38,133,237,.12); }
+    .field textarea { min-height: 125px; resize: vertical; }
+    .contact-form .btn { width: 100%; border: 0; }
+    .form-note { min-height: 22px; margin-top: 10px; color: #24714e; font-size: .83rem; }
+    footer { background: #041124; color: #9db1c9; padding: 27px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: .85rem; }
+    .footer-brand { color: white; font-weight: 800; }
+    .socials { display: flex; gap: 17px; }
+    .socials a { color: #c4d5e9; transition: color .2s; }
+    .socials a:hover { color: var(--sky); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 900px) {
+      .hero-grid { gap: 38px; }
+      .skills-grid { grid-template-columns: repeat(3, 1fr); }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 35px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 24px 24px; background: #07172f; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 5px 0; }
+      .nav-cta { text-align: center; }
+      .hero { min-height: auto; padding: 120px 0 75px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 48px; }
+      .hero-copy { margin-left: auto; margin-right: auto; }
+      .hero-actions, .hero-note { justify-content: center; }
+      .photo-wrap { width: min(78%, 300px); }
+      .photo-tag { left: -22px; }
+      section { padding: 75px 0; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-content p { min-height: auto; }
+      .detail-list { grid-template-columns: 1fr; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+    @media (max-width: 380px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">LYSA<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">Aspiring Web Developer</p>
+          <h1>Hi, I'm <span>Lysa Solomon.</span></h1>
+          <p class="hero-copy">I’m passionate about creating modern, responsive, and user-friendly websites. I enjoy turning ideas into thoughtful digital experiences and continuously learning new ways to build for the web.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View My Projects <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#contact">Get in Touch</a>
+          </div>
+          <div class="hero-note"><span class="status-dot"></span> Open to learning, collaboration, and new opportunities</div>
+        </div>
+        <div class="photo-wrap reveal">
+          <div class="photo-frame">
+            <img src="assets/profile.png" alt="Professional portrait of Lysa Solomon">
+          </div>
+          <div class="photo-tag">Lysa Solomon<small>Web Developer in progress</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">A little about me</p>
+          <h2>Building my skills, one idea at a time.</h2>
+          <p>A curious learner with an interest in technology, creativity, and useful digital solutions.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <div class="about-mark">✦</div>
+            <h3>My journey</h3>
+            <p>I’m an aspiring web developer who enjoys learning how websites work and how good design can make technology easier for people to use.</p>
+          </div>
+          <div class="about-text reveal">
+            <p>I’m currently developing my knowledge of front-end web development, from structuring pages with HTML to styling layouts with CSS and adding interactivity with JavaScript. I value clean design, practical problem-solving, and continuous improvement.</p>
+            <p>My educational background is in Computer Science. Through my studies and personal practice, I’m building a foundation in software development and exploring how technology can help address everyday needs.</p>
+            <div class="detail-list">
+              <div class="detail"><strong>Education</strong><span>BS Computer Science</span></div>
+              <div class="detail"><strong>Focus</strong><span>Front-End Web Development</span></div>
+              <div class="detail"><strong>Location</strong><span>San Remigio, Antique, Philippines</span></div>
+              <div class="detail"><strong>Currently learning</strong><span>Building better web experiences</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">What I work with</p>
+          <h2>Skills & technologies</h2>
+          <p>My current skill set and the tools I’m developing through practice and projects.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill reveal"><div class="skill-icon">5</div><h3>HTML</h3><p>Creating clear, structured web pages.</p></article>
+          <article class="skill reveal"><div class="skill-icon">#</div><h3>CSS</h3><p>Styling layouts and visual experiences.</p></article>
+          <article class="skill reveal"><div class="skill-icon">JS</div><h3>JavaScript</h3><p>Adding useful interactions to websites.</p></article>
+          <article class="skill reveal"><div class="skill-icon">✧</div><h3>Web Design</h3><p>Designing clean and user-friendly interfaces.</p></article>
+          <article class="skill reveal"><div class="skill-icon">↔</div><h3>Responsive Development</h3><p>Making pages work across screen sizes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Selected work</p>
+          <h2>Projects & practice</h2>
+          <p>A few portfolio placeholders to showcase projects as they are completed. Replace the sample descriptions with your own project details.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-visual"><span class="project-number">PROJECT 01 · WEB APP</span></div>
+            <div class="project-content">
+              <h3>Municipal Aid Distribution System</h3>
+              <p>A sample system concept for organizing beneficiary information and helping staff review and manage aid distribution records.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual"><span class="project-number">PROJECT 02 · WEBSITE</span></div>
+            <div class="project-content">
+              <h3>Local Market Price Comparison</h3>
+              <p>A website concept for viewing and comparing product prices from local market sellers in one convenient place.</p>
+              <div class="tags"><span class="tag">Web Design</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual"><span class="project-number">PROJECT 03 · PERSONAL</span></div>
+            <div class="project-content">
+              <h3>Personal Portfolio Website</h3>
+              <p>A responsive personal website introducing my background, current skills, projects, and contact information.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Get in touch</p>
+          <h2>Have an idea? Let's connect.</h2>
+          <p>Feel free to reach out for collaboration, opportunities, or a friendly conversation.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-item"><div class="contact-icon">✉</div><div><small>Email</small><a href="mailto:lysasolomon735@gmail.com">lysasolomon735@gmail.com</a></div></div>
+            <div class="contact-item"><div class="contact-icon">☎</div><div><small>Phone</small><a href="tel:+639303522711">+63 930 352 2711</a></div></div>
+            <div class="contact-item"><div class="contact-icon">⌖</div><div><small>Location</small><span>Sinundolan, San Remigio, Antique, Philippines</span></div></div>
+          </div>
+          <form class="contact-form reveal" id="contactForm">
+            <h3>Send a message</h3>
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" required></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Write your message..." required></textarea></div>
+            <button class="btn btn-primary" type="submit">Send via Email <span aria-hidden="true">↗</span></button>
+            <p class="form-note" id="formNote" aria-live="polite">Your email app will open with your message ready to send.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p><span class="footer-brand">LYSA.</span> © <span id="year"></span> Lysa Solomon. All rights reserved.</p>
+      <div class="socials" aria-label="Social media links">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const allNavLinks = document.querySelectorAll(".nav-links a");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    allNavLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(item => revealObserver.observe(item));
+
+    const sections = document.querySelectorAll("main section[id]");
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          allNavLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const name = form.elements.name.value.trim();
+      const email = form.elements.email.value.trim();
+      const message = form.elements.message.value.trim();
+      const subject = encodeURIComponent("Portfolio inquiry from " + name);
+      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
+      document.getElementById("formNote").textContent = "Opening your email app…";
+      window.location.href = "mailto:lysasolomon735@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
